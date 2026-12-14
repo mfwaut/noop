@@ -1,0 +1,35 @@
+name: Build Android Debug APK
+
+on:
+  workflow_dispatch: # Hiermee kun je de build handmatig met een knop starten
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults: { run: { working-directory: android } }
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: Java 17 instellen
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK en Gradle cachen
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Uitvoerrechten geven aan gradlew
+        run: chmod +x ./gradlew
+
+      - name: Debug APK compileren
+        run: ./gradlew assembleDebug
+
+      - name: Debug APK opslaan als download
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/*.apk
