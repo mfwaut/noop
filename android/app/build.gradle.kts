@@ -25,7 +25,7 @@ android {
     defaultConfig {
         applicationId = "com.noop.whoop"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 558
         versionName = "12.1.0"
 
@@ -37,13 +37,6 @@ android {
 
     signingConfigs {
         getByName("debug") {
-            val forkDebugKeystore = rootProject.file("fork-debug.keystore")
-            if (forkDebugKeystore.exists()) {
-                storeFile = forkDebugKeystore
-                storePassword = "android"
-                keyAlias = "androiddebugkey"
-                keyPassword = "android"
-            }
         }
         create("release") {
             if (keystorePropsFile.exists()) {
