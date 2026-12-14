@@ -19,7 +19,7 @@ val requestedReleaseBuild = gradle.startParameter.taskNames.any {
 }
 
 android {
-    namespace = "noop.whoop"
+    namespace = "com.noop"
     compileSdk = 35
 
     defaultConfig {
