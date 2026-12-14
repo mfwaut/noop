@@ -19,7 +19,7 @@ val requestedReleaseBuild = gradle.startParameter.taskNames.any {
 }
 
 android {
-    namespace = "be.maarten"
+    namespace = "noop.whoop"
     compileSdk = 35
 
     defaultConfig {
@@ -27,7 +27,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 558
-        versionName = "12.1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
