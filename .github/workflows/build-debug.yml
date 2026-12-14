@@ -26,11 +26,10 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Debug APK compileren
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleFullDebug
 
       - name: Debug APK opslaan als download
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
-          path: "**/build/outputs/apk/**/*debug*.apk"
-          if-no-files-found: error
+          name: noop-full-debug
+          path: android/app/build/outputs/apk/full/debug/*.apk
