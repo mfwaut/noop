@@ -23,11 +23,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "be.maarten.whoopsi"
+        applicationId = "com.noop.whoop"
         minSdk = 26
         targetSdk = 35
         versionCode = 558
-        versionName = "1.0.0"
+        versionName = "12.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -51,7 +51,7 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = ".maarten"
             versionNameSuffix = "-debug"
         }
         release {
